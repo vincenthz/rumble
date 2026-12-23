@@ -1,0 +1,17 @@
+[package]
+name = "rumble-core"
+version = "0.1.0"
+edition = "2021"
+description = "Sans-IO core for rumble: Opus wire protocol, audio buffering, and voice processing"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+chacha20poly1305 = "0.10"
+getrandom = "0.2"
+hkdf = "0.12"
+nnnoiseless = { version = "0.5", default-features = false }
+opus-rs = "0.1"
+sha2 = "0.10"
+subtle = "2"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+zeroize = "1"

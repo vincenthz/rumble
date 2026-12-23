@@ -1,0 +1,104 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-windows:
+    name: Build Windows (x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-windows
+
+      - name: Build rumble-win (static CRT)
+        shell: pwsh
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --release --locked -p rumble-win
+
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item target/release/rumble-win.exe dist/Rumble.exe
+          Compress-Archive -Path dist/Rumble.exe -DestinationPath Rumble-windows-x64.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rumble-windows-x64
+          path: Rumble-windows-x64.zip
+
+  build-macos:
+    name: Build macOS (arm64)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-macos
+
+      - name: Build rumble-gpui
+        run: cargo build --release --locked -p rumble-gpui
+
+      - name: Package Rumble.app
+        run: |
+          mkdir -p dist/Rumble.app/Contents/MacOS dist/Rumble.app/Contents/Resources
+          cp target/release/rumble-gpui dist/Rumble.app/Contents/MacOS/rumble-gpui
+          cp packaging/macos/Info.plist dist/Rumble.app/Contents/Info.plist
+          cp packaging/macos/Rumble.icns dist/Rumble.app/Contents/Resources/Rumble.icns
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+            /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${VERSION}" dist/Rumble.app/Contents/Info.plist
+          fi
+          codesign --force --deep --sign - dist/Rumble.app
+          ditto -c -k --sequesterRsrc --keepParent dist/Rumble.app Rumble-macos-arm64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rumble-macos-arm64
+          path: Rumble-macos-arm64.zip
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate checksums
+        run: |
+          cd artifacts
+          sha256sum *.zip > SHA256SUMS.txt
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" artifacts/* --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" artifacts/* \
+              --title "Rumble ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi

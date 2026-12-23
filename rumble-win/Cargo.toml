@@ -1,0 +1,25 @@
+[package]
+name = "rumble-win"
+version = "0.1.0"
+edition = "2021"
+description = "Native Windows GUI for rumble"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "rumble-win"
+path = "src/main.rs"
+
+# Everything below is Windows-only. On other platforms the crate builds to a
+# stub `main` (see src/main.rs) so `cargo build --workspace` stays green.
+[target.'cfg(windows)'.dependencies]
+native-windows-gui = "1.0"
+native-windows-derive = "1.0"
+winapi = { version = "0.3", features = [
+    "winuser",
+    "wingdi",
+    "windef",
+    "minwindef",
+    "basetsd",
+] }
+rumble-app = { path = "../rumble-app" }
+rumble-proto = { path = "../rumble-proto" }

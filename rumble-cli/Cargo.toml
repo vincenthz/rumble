@@ -1,0 +1,21 @@
+[package]
+name = "rumble-cli"
+version = "0.1.0"
+edition = "2021"
+description = "Forward microphone audio between machines using the Opus codec (pure Rust)"
+license = "MIT OR Apache-2.0"
+
+# The executable stays `rumble` regardless of the package name.
+[[bin]]
+name = "rumble"
+path = "src/main.rs"
+
+[dependencies]
+rumble-app = { path = "../rumble-app" }
+rumble-core = { path = "../rumble-core" }
+rumble-proto = { path = "../rumble-proto" }
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+cpal = "0.18"
+ctrlc = "3"
+opus-rs = "0.1"

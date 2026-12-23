@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "rumble-cli",
+    "rumble-core",
+    "rumble-proto",
+    "rumble-app",
+    "rumble-win",
+    "rumble-gpui",
+]
+
+# `rumble-gpui` pulls in gpui, which is some 750 crates and a Metal/Vulkan
+# shader build. That is a long first compile to impose on someone who only wants
+# the CLI, so a bare `cargo build` leaves it out; build it explicitly with
+# `cargo build -p rumble-gpui`, or everything with `cargo build --workspace`.
+default-members = [
+    "rumble-cli",
+    "rumble-core",
+    "rumble-proto",
+    "rumble-app",
+    "rumble-win",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

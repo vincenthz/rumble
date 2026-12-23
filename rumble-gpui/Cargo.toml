@@ -1,0 +1,21 @@
+[package]
+name = "rumble-gpui"
+version = "0.1.0"
+edition = "2021"
+description = "GPU-accelerated GUI for rumble on macOS and Linux, built on gpui"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "rumble-gpui"
+path = "src/main.rs"
+
+# Everything below is for the platforms this front-end serves. On Windows the
+# crate builds to a stub `main` (see src/main.rs), where `rumble-win` is the GUI,
+# so gpui is never compiled there.
+[target.'cfg(not(windows))'.dependencies]
+anyhow = "1"
+gpui = "0.2.2"
+gpui-component = "0.5.1"
+global-hotkey = "0.8"
+rumble-app = { path = "../rumble-app" }
+rumble-proto = { path = "../rumble-proto" }

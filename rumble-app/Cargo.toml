@@ -1,0 +1,17 @@
+[package]
+name = "rumble-app"
+version = "0.1.0"
+edition = "2021"
+description = "Platform-neutral application layer for rumble's GUIs: the session pipeline, device enumeration, and persisted settings"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+anyhow = "1"
+cpal = "0.18"
+opus-rs = "0.1"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+rumble-core = { path = "../rumble-core" }
+rumble-proto = { path = "../rumble-proto" }

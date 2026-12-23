@@ -1,0 +1,13 @@
+[package]
+name = "rumble-proto"
+version = "0.1.0"
+edition = "2021"
+description = "TCP/UDP transport for rumble audio streams: connecting, listening, and framing"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+rumble-core = { path = "../rumble-core" }
+tracing = "0.1"
+
+[dev-dependencies]
+opus-rs = "0.1"
