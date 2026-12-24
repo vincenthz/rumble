@@ -1,6 +1,6 @@
 [package]
 name = "rumble-proto"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "TCP/UDP transport for rumble audio streams: connecting, listening, and framing"
 license = "MIT OR Apache-2.0"

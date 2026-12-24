@@ -1,6 +1,6 @@
 [package]
 name = "rumble-core"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Sans-IO core for rumble: Opus wire protocol, audio buffering, and voice processing"
 license = "MIT OR Apache-2.0"

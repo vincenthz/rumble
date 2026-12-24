@@ -1,6 +1,6 @@
 [package]
 name = "rumble-gpui"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "GPU-accelerated GUI for rumble on macOS and Linux, built on gpui"
 license = "MIT OR Apache-2.0"

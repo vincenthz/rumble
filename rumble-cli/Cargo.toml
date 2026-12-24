@@ -1,6 +1,6 @@
 [package]
 name = "rumble-cli"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Forward microphone audio between machines using the Opus codec (pure Rust)"
 license = "MIT OR Apache-2.0"

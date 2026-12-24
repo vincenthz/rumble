@@ -1,6 +1,6 @@
 [package]
 name = "rumble-app"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Platform-neutral application layer for rumble's GUIs: the session pipeline, device enumeration, and persisted settings"
 license = "MIT OR Apache-2.0"

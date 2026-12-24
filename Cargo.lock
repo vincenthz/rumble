@@ -5389,7 +5389,7 @@ dependencies = [
 
 [[package]]
 name = "rumble-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "cpal",
@@ -5404,7 +5404,7 @@ dependencies = [
 
 [[package]]
 name = "rumble-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -5418,7 +5418,7 @@ dependencies = [
 
 [[package]]
 name = "rumble-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chacha20poly1305",
  "getrandom 0.2.17",
@@ -5433,7 +5433,7 @@ dependencies = [
 
 [[package]]
 name = "rumble-gpui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "global-hotkey",
@@ -5445,7 +5445,7 @@ dependencies = [
 
 [[package]]
 name = "rumble-proto"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "opus-rs",
  "rumble-core",
@@ -5454,7 +5454,7 @@ dependencies = [
 
 [[package]]
 name = "rumble-win"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "native-windows-derive",
  "native-windows-gui",
